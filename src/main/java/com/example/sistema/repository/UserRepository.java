@@ -17,6 +17,26 @@ public interface UserRepository extends JpaRepository<Users, Long> {
             value = "UPDATE autorizados SET senha = :senha WHERE cpf = :cpf",
               nativeQuery = true
     )
-    void updatePassword(@Param("senha") String senha, @Param("cpf") String cpf);
+    int updatePassword(@Param("senha") String senha, @Param("cpf") String cpf);
+
+    @Query (
+            value = "SELECT nome FROM autorizados WHERE cpf = :cpf",
+            nativeQuery = true
+    )
+    String getNameByCpf(@Param("cpf") String cpf);
+
+    @Query(
+            value = "SELECT EXISTS(SELECT 1 FROM autorizados WHERE cpf = :cpf AND senha = :senha)",
+            nativeQuery = true
+    )
+    boolean isValidLogin(@Param("cpf") String cpf, @Param("senha") String senha);
+
+    @Query(
+
+            value = "SELECT EXISTS(SELECT 1 FROM autorizados WHERE cpf = :cpf AND senha IS NULL)",
+            nativeQuery = true
+    )
+    boolean isUserRegistered(@Param("cpf") String cpf);
+
 
 }

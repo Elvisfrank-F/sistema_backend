@@ -6,6 +6,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class UserService {
@@ -27,8 +28,20 @@ public class UserService {
     }
 
     @Transactional
-    public void updatePassword(String newPassword, String cpf){
-        userRepository.updatePassword( newPassword, cpf);
+    public int updatePassword(String newPassword, String cpf){
+        return userRepository.updatePassword( newPassword, cpf);
+    }
+
+    public Map<String, String> getNameByCpf(String cpf){
+        return Map.of("name", userRepository.getNameByCpf(cpf));
+    }
+
+    public Map<String, Boolean> isValidLogin(String cpf, String senha){
+        return Map.of( "exists", userRepository.isValidLogin(cpf, senha));
+    }
+
+    public Map<String, Boolean> isUserRegistered(String cpf){
+        return Map.of("null", userRepository.isUserRegistered(cpf));
     }
 
 
